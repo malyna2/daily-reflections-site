@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Reflections">
+  <title>Daily Reflections</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header class="top">
+      <h1>Daily Reflections</h1>
+      <p id="subtitle" class="muted"></p>
+    </header>
+
+    <section id="unlock" hidden>
+      <h2>Unlock</h2>
+      <p class="muted">Episodes are encrypted. Open your unlock link on this device, or paste the key here once.</p>
+      <form id="unlock-form">
+        <label for="key-input">Key</label>
+        <input id="key-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="43 characters">
+        <button type="submit">Unlock</button>
+      </form>
+      <p id="unlock-error" class="error" hidden></p>
+    </section>
+
+    <section id="status" class="status" hidden></section>
+    <section id="today"></section>
+    <details id="earlier" hidden>
+      <summary>Earlier this week</summary>
+      <div id="earlier-list"></div>
+    </details>
+  </main>
+
+  <footer id="player" hidden>
+    <div class="now">
+      <span id="now-title"></span>
+      <span id="now-time" class="muted"></span>
+    </div>
+    <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Position">
+    <div class="controls">
+      <button id="back" aria-label="Back 15 seconds">−15</button>
+      <button id="play" class="primary" aria-label="Play">Play</button>
+      <button id="fwd" aria-label="Forward 30 seconds">+30</button>
+      <button id="next" aria-label="Next episode">Next</button>
+    </div>
+    <audio id="audio" preload="none"></audio>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
